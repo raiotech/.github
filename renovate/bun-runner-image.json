@@ -1,0 +1,24 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Agrupa as referências detectadas ao Bun, à action Setup Bun e à imagem do runner para revisão conjunta.",
+  "packageRules": [
+    {
+      "matchPackageNames": [
+        "bun",
+        "oven-sh/bun",
+        "oven-sh/setup-bun",
+        "oven/bun",
+        "docker.io/oven/bun",
+        "raiotech/runner-image",
+        "raiomarco/raiotech-runner",
+        "docker.io/raiomarco/raiotech-runner"
+      ],
+      "groupName": "Bun, Setup Bun e imagem do runner",
+      "groupSlug": "bun-runner-image",
+      "separateMajorMinor": false,
+      "separateMinorPatch": false,
+      "minimumGroupSize": 1,
+      "automerge": false
+    }
+  ]
+}
