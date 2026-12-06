@@ -1,0 +1,32 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Acompanha as libs compartilhadas do monorepo raiotech/libs (npm @raiotech/* no GitHub Packages e Python via uv git+tag com prefixo por componente).",
+  "packageRules": [
+    {
+      "description": "Libs TS da RaioTech (@raiotech/*) publicadas no GitHub Packages npm, sem cooldown",
+      "matchDatasources": ["npm"],
+      "matchPackageNames": ["/^@raiotech\\//"],
+      "registryUrls": ["https://npm.pkg.github.com"],
+      "minimumReleaseAge": null,
+      "automerge": false
+    },
+    {
+      "description": "Lib Python mcp-upload do monorepo raiotech/libs (tags mcp-upload-py-vX.Y.Z)",
+      "matchManagers": ["pep621"],
+      "matchDepNames": ["mcp-upload"],
+      "matchPackageNames": ["raiotech/libs"],
+      "versioning": "regex:^mcp-upload-py-v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:-(?<prerelease>.+))?$",
+      "minimumReleaseAge": null,
+      "automerge": false
+    },
+    {
+      "description": "Lib Python temporária exemplo do monorepo raiotech/libs (tags exemplo-py-vX.Y.Z; remover após validação da RT-624)",
+      "matchManagers": ["pep621"],
+      "matchDepNames": ["exemplo"],
+      "matchPackageNames": ["raiotech/libs"],
+      "versioning": "regex:^exemplo-py-v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:-(?<prerelease>.+))?$",
+      "minimumReleaseAge": null,
+      "automerge": false
+    }
+  ]
+}
